@@ -101,7 +101,7 @@ const marca=(g,par)=>{if(g==null)return'';const d=g-par;return`<span class="m ${
 const S=(L,a)=>L.slice(a,a+9).reduce((x,y)=>x+y,0);
 const nueve=(c,r,h,a)=>{const L=Array.isArray(r)?r:null,i9=[...Array(9)].map((_,j)=>a+j),fila=(t,k,f,z)=>`<tr class="${k}"><th scope="row">${t}</th>${i9.map(i=>`<td>${f(i)}</td>`).join('')}<td>${z}</td></tr>`;
  const jug=L?i9.filter(i=>L[i]!=null):[],tot=L?(jug.length?jug.reduce((x,i)=>x+L[i],0):''):r?.[a?'vuelta':'ida']??'';
- return`<table><tr class="h"><th scope="col">Hoyo</th>${i9.map(i=>`<th scope="col">${i+1}</th>`).join('')}<th scope="col">${a?'In':'Out'}</th></tr>`+fila('Par','',i=>c.par[i],S(c.par,a))+(h==null?'':fila('HCP','c',i=>{const n=recibe(h,c.si[i]);return n>0?'−'+n:n<0?'+'+-n:''},''))+fila('Score','g',i=>L?marca(L[i],c.par[i]):'',e(tot))+'</table>'};
+ return`<table><tr class="h"><th scope="col">Hoyo</th>${i9.map(i=>`<th scope="col">${i+1}</th>`).join('')}<th scope="col">${a?'In':'Out'}</th></tr>`+fila('Par','',i=>c.par[i],S(c.par,a))+(h==null||!r?'':fila('HCP','c',i=>{const n=recibe(h,c.si[i]);return n>0?'•'.repeat(n):n<0?'+'+-n:''},''))+fila('Score','g',i=>L?marca(L[i],c.par[i]):'',e(tot))+'</table>'};
 const tarjeta=p=>C.map((c,i)=>{const o=p.R[i],r=p.r[i],h=p.h[i];
  return`<h2>${['Sábado','Domingo'][i]}, ${c.n}<span>Par ${S(c.par,0)+S(c.par,9)}</span></h2>`+nueve(c,r,h,0)+nueve(c,r,h,9)+(o.n?`<p class="res">Bruto <b>${o.bruto}</b>${o.n===18&&h!=null?`, HCP <b>${h}</b>, neto <b>${o.bruto-h}</b>`:''} (${v(o.neto,o.n)})</p>`:'')}).join('');
 const hoy=dom?1:0,thru=p=>{const n=p.R[hoy].n;return p.fuera||!n?'–':n===18?'F':n};
