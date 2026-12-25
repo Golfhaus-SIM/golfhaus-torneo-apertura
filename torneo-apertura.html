@@ -4,7 +4,7 @@ permalink: /
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>Torneo de Apertura GOLFHAUS</title>
-<meta name="version" content="13afe39b">
+<meta name="version" content="7b18f8fd">
 <meta property="og:title" content="Torneo de Apertura GOLFHAUS">
 <meta property="og:description" content="Posiciones en vivo, 26 y 27 de diciembre">
 <meta name="theme-color" content="#172B1C">
@@ -85,11 +85,18 @@ summary::-webkit-details-marker{display:none}
 .vacio{margin:0;padding:20px 14px}
 #ctp .f{grid-template-columns:42px minmax(0,1fr) auto}
 #ctp .p .f{min-height:52px;padding-right:16px}
-#tee .f{grid-template-columns:56px minmax(0,1fr) auto;padding-right:14px}
-#tee .enc b{border-color:var(--l2);color:var(--vo);font-weight:400}
-#tee .pos{background:none;color:var(--vo);border-right:1px solid var(--l)}
-.tur{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:9px 14px 7px;font:400 20px/1.25 var(--ti);color:var(--ve);border-bottom:1px solid var(--l);background:rgba(33,103,49,.08)}
-.tur small{font:400 12.5px/1 Poppins,system-ui,sans-serif;color:var(--t2)}
+.hor{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
+.hor th,.hor td{padding:11px 2px 11px 8px;border-bottom:1px solid var(--l)}
+.hor th:first-child{width:74px}
+.hor thead th{padding-block:9px;font-size:12px;font-weight:400;color:var(--t2);border-color:var(--l2)}
+.hor td,.hor thead th+th{border-left:1px solid var(--l)}
+.hor td{font-size:14px}
+.hor tbody th{font:400 20px/1.15 var(--ti);color:var(--ve);background:rgba(33,103,49,.08)}
+.hor i{display:block;font-size:13px;line-height:1.35;white-space:nowrap}
+.pj{display:block}.pj+.pj{margin-top:7px}
+.pj span{display:block;font-size:var(--nt);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.angosto .pj span{white-space:normal;line-height:1.35}
+@media(min-width:620px){.hor th:first-child{width:150px}.hor th,.hor td{padding-left:16px}.hor i{font-size:16px}.hor tbody th{font-size:23px}}
 .g.exp{padding:22px 14px 24px}
 .exp p{margin:11px 0 0;font-size:14px;line-height:1.55}
 #tee .tab+.est{margin-top:26px}
@@ -105,6 +112,9 @@ summary::-webkit-details-marker{display:none}
 .tees th,.tees td{padding:8px 0;border-top:1px solid var(--l);font-weight:400}
 .tees th:first-child{text-align:left}
 .tees tr:first-child>*{padding-top:0;border:0;color:var(--t2);font-size:12px}
+.cmp table{margin-top:12px}.cmp .to>*{color:var(--ve);font-weight:500}
+.cmp tr:nth-child(4)>*{border-top-color:var(--l2)}
+.cmp p{margin:10px 0 0;font-size:14px;line-height:1.5}
 .hh{padding:14px 16px 20px}
 .hh .sc th:first-child{width:78px;min-width:78px}
 .hh .pro td,.hh .yd .s{font-size:12.5px}
@@ -210,7 +220,7 @@ dd{font-size:14px;line-height:1.5}
 .res b{font-weight:500;color:var(--vo)}
 @media(min-width:760px){nav>div{justify-content:center;justify-content:safe center}nav a{padding-inline:clamp(9px,calc((100vw - 640px)/14),16px)}}
 @media(min-width:861px){main{padding:28px 0 60px}.sw::after{display:none}.tab:not(.g){border:1px solid var(--l);border-top:0}}
-@media(max-width:374px){.hcp thead th+th{white-space:normal}.f{grid-template-columns:38px minmax(0,1fr) 42px 36px 34px 16px}.nom{padding-inline:10px 3px}.est{gap:8px;padding-inline:10px;font-size:12.5px}.est b{padding-right:8px}#tee .f{grid-template-columns:48px minmax(0,1fr) auto}}
+@media(max-width:374px){.hcp thead th+th{white-space:normal}.f{grid-template-columns:38px minmax(0,1fr) 42px 36px 34px 16px}.nom{padding-inline:10px 3px}.est{gap:8px;padding-inline:10px;font-size:12.5px}.est b{padding-right:8px}.hor th:first-child{width:67px}.hor th,.hor td{padding-left:7px;padding-right:1px}.hor i{font-size:12px}}
 @media(max-width:357px){.dos2{grid-template-columns:minmax(0,1fr) 35%;gap:10px}.par2 .lug{padding:0 4px 0 12px}.par2 .lug:first-child{padding-left:16px}.par2 h2{font-size:13px}.par2 h2 i{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -368,15 +378,18 @@ const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=L=>L.map(p=>fila(p,T)).
  +(es.length?`<h2 class="banda">Por salir</h2>`+filas(es):'')};
 
 /* Tee times. "tee": {"sab":[{"h":"9:30","na":true,"b":1,"p":[3]}],"dom":[]}. h = hora, na = "No antes de" (sin na, la hora es fija),
-   b = bahía, p = número de la pareja en la lista de datos. Los que tienen la misma hora salen juntos, en un turno. */
+   b = bahía, p = número de la pareja en la lista de datos. Los que tienen la misma hora van en la misma fila, cada pareja en su bahía. */
 const salidas=(T,i)=>T.D.tee?.[i?'dom':'sab']||[];
 const explica=h=>`<div class="g ata exp"><h3>Cómo funcionan los <i>horarios</i></h3><p>Como en el tenis: la primera salida es a las ${e(h)} y las demás son «No antes de» la hora indicada. Si la ronda anterior se demora, sales apenas se libere tu bahía. Llega 20 minutos antes. Al entrar tienes unos minutos para calentar.</p></div>`;
-const tees=T=>{const O=[...T.P].sort((a,b)=>a.k-b.k),nom=p=>p.j.map(persona).join('');
- const f=(x,b)=>`<div class="p"><div class="f"><span class="pos">${b?e(b):'–'}</span><span class="nom">${x}</span></div></div>`;
- const turno=x=>`<h3 class="tur">${x.na?`<span><i>No antes de</i> ${e(x.h)}</span>`:`<span>${e(x.h)}</span><small>Hora fija</small>`}</h3>`;
- return(T.dom?[1,0]:[0,1]).map((i,n)=>{const c=C[i],L=salidas(T,i),van=i?T.cerrado&&T.P.filter(p=>p.g==='pasa'):O,otro=(x,y)=>!y||y.h!==x.h||!y.na!==!x.na;
-  return`<div class="est"><b>${c.dia} ${c.f}</b><span>${c.n}</span><span class="act">Desde las ${c.h}</span></div>${!n&&L.some(x=>x.na)?explica(L[0].h):''}<div class="tab"><div class="f enc"><span>Bahía</span><span>Pareja</span>${L.length&&L.every(x=>x.h&&x.b)?'':'<b>Por definir</b>'}</div>`
-  +(L.length?L.map((x,k)=>(x.h&&otro(x,L[k-1])?turno(x):'')+f(x.p.map(q=>nom(O[q-1])).join(''),x.b)):van?van.map(p=>f(nom(p))):[f(`<span>Las ${T.cupos} que pasen el corte</span>`)]).join('')+'</div>'}).join('')};
+const tees=T=>{const O=[...T.P].sort((a,b)=>a.k-b.k),nom=p=>`<span class="pj">${p.j.map(persona).join('')}</span>`;
+ const hora=x=>x?.h?`<i>${x.na?'No antes de':'Hora fija'}</i>${e(x.h)}`:`<i>${PD}</i>`;
+ return(T.dom?[1,0]:[0,1]).map((i,n)=>{const c=C[i],L=salidas(T,i),van=i?T.cerrado&&T.P.filter(p=>p.g==='pasa'):O,G=[];
+  for(const x of L){const g=G[G.length-1];g&&g.h===x.h&&!g.na===!x.na?g.L.push(x):G.push({h:x.h,na:x.na,L:[x]})}
+  const celda=(g,b)=>`<td>${g.L.filter(x=>x.b===b).flatMap(x=>x.p.map(q=>nom(O[q-1]))).join('')||'–'}</td>`;
+  const filas=G.length?G.map(g=>`<tr><th scope="row">${hora(g)}</th>${celda(g,1)}${celda(g,2)}</tr>`)
+   :van?van.map((p,k)=>`<tr>${k?'':`<th scope="row" rowspan="${van.length}">${hora()}</th>`}<td colspan="2">${nom(p)}</td></tr>`)
+   :[`<tr><th scope="row">${hora()}</th><td colspan="2">Las ${T.cupos} que pasen el corte</td></tr>`];
+  return`<div class="est"><b>${c.dia} ${c.f}</b><span>${c.n}</span><span class="act">Desde las ${c.h}</span></div>${!n&&L.some(x=>x.na)?explica(L[0].h):''}<div class="tab"><table class="hor"><thead><tr><th scope="col">Hora</th>${G.length?'<th scope="col">Bahía 1</th><th scope="col">Bahía 2</th>':'<th scope="col" colspan="2">Pareja</th>'}</tr></thead><tbody>${filas.join('')}</tbody></table></div>`}).join('')};
 
 /* Handicaps. "x" de cada pareja: i = index; si no tiene, h = HCP en su club c. s = salidas en el torneo (blancas si no dice). */
 const clubes={arrayanes:[70.3,131,71],qtgc:[73.2,142,72],qtgcb:[71.1,135,72]};
@@ -389,18 +402,23 @@ const handicaps=D=>{const cel=x=>`<td>${x}</td>`,sig=x=>x==null?'–':x<0?'+'+-x
   +`<tr class="gol"><th scope="row">Golpes de la pareja</th>${p.h.map(h=>cel(sig(h))).join('')}</tr></tbody>`).join('')+'</table></div>'};
 
 let cual=null;
+/* Slope del Condado: BlueGolf y Hole19. Arrayanes: GolfPass y Hole19. Se comparan [azules, blancas] */
+const compara=()=>{const L=[['el Condado','Condado',clubes.qtgc,clubes.qtgcb],['Arrayanes','Arrayanes',[72,143,71],clubes.arrayanes],...[C[1],C[0]].map(c=>{const t=k=>[parseFloat(c.tee[k][1].replace(',','.')),c.tee[k][2],suma(c.par,0,18)];return[c.n,c.n,t(0),t(1),1]})];
+ const g=L.map(([n,,,[r,s,p]])=>`${Math.round(20*s/113+r-p)} en ${n}`);
+ return`<div class="tab g ata cmp"><h3>Por qué baja tu <i>handicap</i></h3><table class="tees"><tr><th scope="col">Slope</th><th scope="col">Azules</th><th scope="col">Blancas</th></tr>${L.map(([,n,a,b,t])=>`<tr${t?' class="to"':''}><th scope="row">${n}</th><td>${a[1]}</td><td>${b[1]}</td></tr>`).join('')}</table><p>El slope mide cuánto más le cuesta la cancha a un jugador de handicap alto. Las dos del torneo lo tienen más bajo que el Condado y Arrayanes, por eso aquí recibes menos golpes.</p><p>Con slope y rating, un index 20 de blancas recibe ${g[0].replace(' en',' golpes en')}, ${g.slice(1,3).join(', ')} y ${g[3]}.</p></div>`};
 const canchas=T=>C.map((c,i)=>{const S=T.D.parejas.map(p=>p.r[i]).filter(Array.isArray);
  const prom=c.par.map((_,j)=>{const g=S.map(r=>r[j]).filter(x=>x!=null);return g.length?(suma(g,0,g.length)/g.length).toFixed(1).replace('.',','):''});
  const yd=L=>[suma(L,0,9),suma(L,9,18),suma(L,0,18)],miles=n=>String(n).replace(/(\d)(\d{3})$/,'$1.$2'),fila=(t,L)=>tr('yd',t,j=>L[j],...yd(L).map(miles));
  return`<article${i===(cual??(T.dom?1:0))?'':' hidden'}><div class="cch"><div class="sel">${C.map((d,k)=>`<button type="button" data-c="${k}" aria-pressed="${k===i}">${d.n}</button>`).join('')}</div><p>${c.l}<br>Diseño: ${c.por}</p><table class="tees"><tr><th>Par ${suma(c.par,0,18)}</th><th>Yardas</th><th>Rating</th><th>Slope</th></tr>${c.tee.map(([n,ra,sl],k)=>`<tr><th scope="row">${n}</th><td>${miles(suma(k?c.bl:c.az,0,18))}</td><td>${ra}</td><td>${sl}</td></tr>`).join('')}</table></div>`
  +'<div class="hh">'+desliza(c.n,hoyos(c)+tr('','HCP',j=>c.si[j]<4?`<span class="uno3">${c.si[j]}</span>`:c.si[j],'','','')+fila('Azules',c.az)+fila('Blancas',c.bl)
  +(c.pro?tr('pro','Pros 2026',j=>c.pro[j],...c.pro.slice(18)):'')+(prom.some(x=>x)?tr('','Torneo',j=>prom[j],'','',''):''))+'</div>'
- +c.g.map(([k,t,L])=>`<div class="tab g ${k}"><h3>${t}</h3>${L.map(([h,x])=>`<div class="hy"><span class="pos">${h}</span><p>${x}<small>Par ${c.par[h-1]}, ${c.az[h-1]} azules, ${c.bl[h-1]} blancas</small></p></div>`).join('')}</div>`).join('')
+ +compara()+c.g.map(([k,t,L])=>`<div class="tab g ${k}"><h3>${t}</h3>${L.map(([h,x])=>`<div class="hy"><span class="pos">${h}</span><p>${x}<small>Par ${c.par[h-1]}, ${c.az[h-1]} azules, ${c.bl[h-1]} blancas</small></p></div>`).join('')}</div>`).join('')
  +`<div class="tab g fun"><h3>Fun <i>facts</i></h3>${c.d.map(([n,x])=>`<div class="hy"><span class="pos">${n}</span><p>${x}</p></div>`).join('')}</div></article>`}).join('');
 
 /* Todos los nombres en una línea y del mismo tamaño */
-const ajusta=()=>{const L=todos('.nom span,.nb').filter(x=>x.clientWidth);if(!L.length)return;const s=document.documentElement.style;s.setProperty('--nf','15px');
- const r=Math.max(...L.map(x=>x.scrollWidth/x.clientWidth));if(r>1)s.setProperty('--nf',Math.max(12,Math.floor(150/r)/10-.1)+'px')};
+const talla=(q,v,min)=>{const L=todos(q).filter(x=>x.clientWidth);if(!L.length)return 15;const s=document.documentElement.style;s.setProperty(v,'15px');
+ const r=Math.max(...L.map(x=>x.scrollWidth/x.clientWidth)),t=r>1?Math.floor(150/r)/10-.1:15;s.setProperty(v,Math.max(min,t)+'px');return t};
+const ajusta=()=>{const c=document.documentElement.classList;c.remove('angosto');talla('.nom span,.nb','--nf',12);if(talla('.pj span','--nt',11.5)<11.5)c.add('angosto')};
 const borde=s=>s.parentNode.classList.toggle('fin',s.scrollLeft+s.clientWidth>=s.scrollWidth-2);
 
 const pinta=D=>{const T=calcula(D),k=x=>x.dataset.k,donde={};
