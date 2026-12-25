@@ -4,7 +4,7 @@ permalink: /
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>Torneo de Apertura GOLFHAUS</title>
-<meta name="version" content="cdc43c5e">
+<meta name="version" content="e1e29e20">
 <meta property="og:title" content="Torneo de Apertura GOLFHAUS">
 <meta property="og:description" content="Posiciones en vivo, 26 y 27 de diciembre">
 <meta name="theme-color" content="#172B1C">
@@ -74,6 +74,7 @@ summary::-webkit-details-marker{display:none}
 .n.baja{color:var(--ro)}
 .n.nada{font-size:14px;font-weight:400;color:var(--t2)}
 .n.sale{font-size:12.5px}
+.n.na{justify-self:center;width:max-content;font-size:11.5px;line-height:1.35;color:var(--t2)}
 .fl{width:11px;height:11px;fill:none;stroke:var(--vo);stroke-width:1.1;opacity:.7;transition:transform .15s}
 [open] .fl{transform:rotate(180deg)}
 .banda{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:9px 14px 8px;font-size:13.5px;font-weight:500;line-height:1.3;border-bottom:1px solid var(--l);background:rgba(33,103,49,.08)}
@@ -83,11 +84,13 @@ summary::-webkit-details-marker{display:none}
 .vacio{margin:0;padding:20px 14px}
 #ctp .f{grid-template-columns:42px minmax(0,1fr) auto}
 #ctp .p .f{min-height:52px;padding-right:16px}
-#tee .f{grid-template-columns:56px 54px minmax(0,1fr) auto;padding-right:14px}
-#tee .enc>:nth-child(2){padding:0;text-align:center}#tee .enc>:nth-child(3){padding-left:14px;text-align:left}
+#tee .f{grid-template-columns:56px minmax(0,1fr) auto;padding-right:14px}
 #tee .enc b{border-color:var(--l2);color:var(--vo);font-weight:400}
 #tee .pos{background:none;color:var(--vo);border-right:1px solid var(--l)}
-#tee .pasa .pos:first-child{color:var(--ve);font-weight:500}
+.tur{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:9px 14px 7px;font:400 20px/1.25 var(--ti);color:var(--ve);border-bottom:1px solid var(--l);background:rgba(33,103,49,.08)}
+.tur small{font:400 12.5px/1 Poppins,system-ui,sans-serif;color:var(--t2)}
+.g.exp{padding:22px 14px 24px}
+.exp p{margin:11px 0 0;font-size:14px;line-height:1.55}
 #tee .tab+.est{margin-top:26px}
 .nom span:nth-child(odd):not(:first-child){margin-top:7px}
 /* Canchas */
@@ -206,7 +209,7 @@ dd{font-size:14px;line-height:1.5}
 .res b{font-weight:500;color:var(--vo)}
 @media(min-width:760px){nav>div{justify-content:center;justify-content:safe center}nav a{padding-inline:clamp(9px,calc((100vw - 640px)/14),16px)}}
 @media(min-width:861px){main{padding:28px 0 60px}.sw::after{display:none}.tab:not(.g){border:1px solid var(--l);border-top:0}}
-@media(max-width:374px){.hcp thead th+th{white-space:normal}.f{grid-template-columns:38px minmax(0,1fr) 42px 36px 34px 16px}.nom{padding-inline:10px 3px}.est{gap:8px;padding-inline:10px;font-size:12.5px}.est b{padding-right:8px}#tee .f{grid-template-columns:48px 48px minmax(0,1fr) auto}}
+@media(max-width:374px){.hcp thead th+th{white-space:normal}.f{grid-template-columns:38px minmax(0,1fr) 42px 36px 34px 16px}.nom{padding-inline:10px 3px}.est{gap:8px;padding-inline:10px;font-size:12.5px}.est b{padding-right:8px}#tee .f{grid-template-columns:48px minmax(0,1fr) auto}}
 @media(max-width:357px){.dos2{grid-template-columns:minmax(0,1fr) 35%;gap:10px}.par2 .lug{padding:0 4px 0 12px}.par2 .lug:first-child{padding-left:16px}.par2 h2{font-size:13px}.par2 h2 i{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -234,7 +237,7 @@ dd{font-size:14px;line-height:1.5}
 <div><dt>Domingo 27</dt><dd>Final en TPC Scottsdale, desde las 9:00.</dd></div>
 <div><dt>Gana</dt><dd>La pareja con menos golpes en las dos rondas, ya restado su handicap.</dd></div>
 <div><dt>Closest to the pin</dt><dd>Domingo, hoyo 16. Es por persona: gana el tiro de salida que quede más cerca del hoyo.</dd></div>
-<div><dt>Salidas</dt><dd>Azules: Mateo Morales, Santiago Morales, Andrew Draper, David Herrera Espinosa, Sebastián Garcés y Pedro Andrade. Blancas: todos los demás.</dd></div>
+<div><dt>Salidas</dt><dd>Azules: Mateo Morales, Santiago Morales, Andrew Draper, David Herrera Espinosa, Sebastián Garcés y Pedro Andrade. Blancas: los demás, salvo los que están por definir en Handicaps.</dd></div>
 <div><dt>Mulligans</dt><dd>No hay.</dd></div>
 </dl></div>
 <div class="g ata"><h3>En el <i>green</i></h3><dl class="an">
@@ -253,7 +256,20 @@ dd{font-size:14px;line-height:1.5}
 </section>
 </main>
 <script type="application/json" id="datos">
-{"dia":"sab","act":"","corte":6,"fin":false,"tee":{"sab":[],"dom":[]},
+{"dia":"sab","act":"","corte":6,"fin":false,"tee":{"sab":[
+{"h":"8:00","b":1,"p":[8]},
+{"h":"8:00","b":2,"p":[2]},
+{"h":"9:30","na":true,"b":1,"p":[3]},
+{"h":"9:30","na":true,"b":2,"p":[1]},
+{"h":"11:00","na":true,"b":1,"p":[6]},
+{"h":"11:00","na":true,"b":2,"p":[9]},
+{"h":"12:30","na":true,"b":1,"p":[5]},
+{"h":"12:30","na":true,"b":2,"p":[4]},
+{"h":"14:00","na":true,"b":1,"p":[7]},
+{"h":"14:00","na":true,"b":2,"p":[10]},
+{"h":"15:30","na":true,"b":1,"p":[11]},
+{"h":"15:30","na":true,"b":2,"p":[12]}],
+"dom":[]},
 "parejas":[
 {"j":["Juan Carlos Faini","Juan Faini"],"x":[{"i":25.7},{"i":33.5}],"h":[12,13],"r":[null,null]},
 {"j":["Juan Pedro Faini","Thiago Valencia"],"x":[{"h":18,"c":"qtgcb"},{"i":31.5}],"h":[9,9],"r":[null,null]},
@@ -262,10 +278,11 @@ dd{font-size:14px;line-height:1.5}
 {"j":["Mateo Morales","Santiago Morales"],"x":[{"h":8,"c":"qtgc","s":"azules"},{"i":13.3,"s":"azules"}],"h":[4,4],"r":[null,null]},
 {"j":["Juan Ignacio Moncayo","Carlos Moncayo"],"x":[{"h":28,"c":"arrayanes"},{"h":20,"c":"arrayanes"}],"h":[8,9],"r":[null,null]},
 {"j":["Alfredo Morales","Sebastián Morales"],"x":[{"h":16,"c":"qtgcb"},{"h":36,"c":"qtgcb"}],"h":[8,8],"r":[null,null]},
-{"j":["Juan Pablo Serrano","Mathew Serrano"],"x":[{"h":23,"c":"qtgcb"},{"h":33,"c":"qtgcb"}],"h":[10,10],"r":[null,null]},
 {"j":["David Herrera Espinosa","Sebastián Garcés"],"x":[{"i":8.0,"s":"azules"},{"i":7.2,"s":"azules"}],"h":[4,4],"r":[null,null]},
 {"j":["Mauricio Moncayo","Mauricio Moncayo"],"x":[{},{}],"h":[null,null],"r":[null,null]},
-{"j":["José María Proaño","Pedro Andrade"],"x":[{"i":22.0},{"i":7.0,"s":"azules"}],"h":[6,6],"r":[null,null]}
+{"j":["José María Proaño","Pedro Andrade"],"x":[{"i":22.0},{"i":7.0,"s":"azules"}],"h":[6,6],"r":[null,null]},
+{"j":["José María Rumazo","Joaquín Aguilar"],"x":[{},{}],"h":[null,null],"r":[null,null]},
+{"j":["Patricio Aguilar","Rodrigo Aguilar"],"x":[{},{}],"h":[null,null],"r":[null,null]}
 ],
 "ctp":[]}
 </script>
@@ -332,9 +349,9 @@ const tarjeta=(p,T)=>C.map((c,i)=>{if(i&&T.dom&&p.g==='fuera')return'';
  +`<p class="res">${x.map(y=>`<span>${y}</span>`).join('')}</p></div>`}).join('');
 
 const num=(x,ok,k='')=>`<span class="n ${k}${k&&ok&&x<0?' baja':''}${ok?'':' nada'}">${ok?v(x):'–'}</span>`;
-const fila=(p,T)=>{const o=p.R[T.dom?1:0],hoy=(!T.dom||p.g!=='fuera')&&o.n,sale=salidas(T,T.dom?1:0).find(x=>x.p.includes(p.k+1))?.h;
+const fila=(p,T)=>{const o=p.R[T.dom?1:0],hoy=(!T.dom||p.g!=='fuera')&&o.n,t=salidas(T,T.dom?1:0).find(x=>x.p.includes(p.k+1)),sale=t?.h&&(t.na?`no antes<br>de ${e(t.h)}`:e(t.h));
  return`<details class="p ${p.g}${p.uno?' uno':''}" data-k="${e(p.j.join('|'))}"><summary><span class="f"><span class="pos">${p.pos}</span><span class="nom">${p.j.map(n=>`<span>${e(n)}</span>`).join('')}${T.dom?p.des===1?'<small>Ganó en el hoyo 19</small>':'':p.final===true?'<small>Pasó en el hoyo 19</small>':''}</span>`
- +num(p.x,p.R[0].n+p.R[1].n,'tot')+`<span class="n${hoy?'':sale?' sale':' nada'}">${!hoy?e(sale||'–'):o.n===18?'F':o.n}</span>`+num(o.neto,hoy)
+ +num(p.x,p.R[0].n+p.R[1].n,'tot')+`<span class="n${hoy?'':sale?' sale'+(t.na?' na':''):' nada'}">${!hoy?sale||'–':o.n===18?'F':o.n}</span>`+num(o.neto,hoy)
  +`<svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></summary><div class="t">${tarjeta(p,T)}</div></details>`};
 
 const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=L=>L.map(p=>fila(p,T)).join('');
@@ -348,13 +365,16 @@ const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=L=>L.map(p=>fila(p,T)).
  +(T.dom?(fu.length?corte('No pasaron el corte'):''):T.corte==null?corte('Corte',suben):corte((T.cerrado?'Corte ':'Corte proyectado ')+v(T.corte),suben))+filas(fu)
  +(es.length?`<h2 class="banda">Por salir</h2>`+filas(es):'')};
 
-/* Tee times. "tee": {"sab":[{"h":"8:00","b":1,"p":[1,2]}],"dom":[]}. p = número de la pareja en la lista de datos, b = bahía */
+/* Tee times. "tee": {"sab":[{"h":"9:30","na":true,"b":1,"p":[3]}],"dom":[]}. h = hora, na = "No antes de" (sin na, la hora es fija),
+   b = bahía, p = número de la pareja en la lista de datos. Los que tienen la misma hora salen juntos, en un turno. */
 const salidas=(T,i)=>T.D.tee?.[i?'dom':'sab']||[];
+const explica=h=>`<div class="g ata exp"><h3>Cómo funcionan los <i>horarios</i></h3><p>Como en el tenis: la primera salida es a las ${e(h)} y las demás son «No antes de» la hora indicada. Si la ronda anterior se demora, sales apenas se libere tu bahía. Llega 20 minutos antes. Al entrar tienes unos minutos para calentar.</p></div>`;
 const tees=T=>{const O=[...T.P].sort((a,b)=>a.k-b.k),nom=p=>p.j.map(n=>`<span>${e(n)}</span>`).join('');
- const f=(x,h,b)=>`<div class="p ${h?'pasa':'espera'}"><div class="f"><span class="pos">${h?e(h):'–'}</span><span class="pos bh">${b?e(b):'–'}</span><span class="nom">${x}</span></div></div>`;
- return(T.dom?[1,0]:[0,1]).map(i=>{const c=C[i],L=salidas(T,i),van=i?T.cerrado&&T.P.filter(p=>p.g==='pasa'):O;
-  return`<div class="est"><b>${c.dia} ${c.f}</b><span>${c.n}</span><span class="act">Desde las ${c.h}</span></div><div class="tab"><div class="f enc"><span>Hora</span><span>Bahía</span><span>Pareja</span>${L.length&&L.every(x=>x.h&&x.b)?'':'<b>Por definir</b>'}</div>`
-  +(L.length?L.map(x=>f(x.p.map(k=>nom(O[k-1])).join(''),x.h,x.b)):van?van.map(p=>f(nom(p))):[f(`<span>Las ${T.cupos} que pasen el corte</span>`)]).join('')+'</div>'}).join('')};
+ const f=(x,b)=>`<div class="p"><div class="f"><span class="pos">${b?e(b):'–'}</span><span class="nom">${x}</span></div></div>`;
+ const turno=x=>`<h3 class="tur">${x.na?`<span><i>No antes de</i> ${e(x.h)}</span>`:`<span>${e(x.h)}</span><small>Hora fija</small>`}</h3>`;
+ return(T.dom?[1,0]:[0,1]).map((i,n)=>{const c=C[i],L=salidas(T,i),van=i?T.cerrado&&T.P.filter(p=>p.g==='pasa'):O,otro=(x,y)=>!y||y.h!==x.h||!y.na!==!x.na;
+  return`<div class="est"><b>${c.dia} ${c.f}</b><span>${c.n}</span><span class="act">Desde las ${c.h}</span></div>${!n&&L.some(x=>x.na)?explica(L[0].h):''}<div class="tab"><div class="f enc"><span>Bahía</span><span>Pareja</span>${L.length&&L.every(x=>x.h&&x.b)?'':'<b>Por definir</b>'}</div>`
+  +(L.length?L.map((x,k)=>(x.h&&otro(x,L[k-1])?turno(x):'')+f(x.p.map(q=>nom(O[q-1])).join(''),x.b)):van?van.map(p=>f(nom(p))):[f(`<span>Las ${T.cupos} que pasen el corte</span>`)]).join('')+'</div>'}).join('')};
 
 /* Handicaps. "x" de cada pareja: i = index; si no tiene, h = HCP en su club c. s = salidas en el torneo (blancas si no dice). */
 const clubes={arrayanes:[70.3,131,71],qtgc:[73.2,142,72],qtgcb:[71.1,135,72]};
