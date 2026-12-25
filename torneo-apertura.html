@@ -4,7 +4,7 @@ permalink: /
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>Torneo de Apertura GOLFHAUS</title>
-<meta name="version" content="7b18f8fd">
+<meta name="version" content="e235419d">
 <meta property="og:title" content="Torneo de Apertura GOLFHAUS">
 <meta property="og:description" content="Posiciones en vivo, 26 y 27 de diciembre">
 <meta name="theme-color" content="#172B1C">
@@ -380,7 +380,7 @@ const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=L=>L.map(p=>fila(p,T)).
 /* Tee times. "tee": {"sab":[{"h":"9:30","na":true,"b":1,"p":[3]}],"dom":[]}. h = hora, na = "No antes de" (sin na, la hora es fija),
    b = bahía, p = número de la pareja en la lista de datos. Los que tienen la misma hora van en la misma fila, cada pareja en su bahía. */
 const salidas=(T,i)=>T.D.tee?.[i?'dom':'sab']||[];
-const explica=h=>`<div class="g ata exp"><h3>Cómo funcionan los <i>horarios</i></h3><p>Como en el tenis: la primera salida es a las ${e(h)} y las demás son «No antes de» la hora indicada. Si la ronda anterior se demora, sales apenas se libere tu bahía. Llega 20 minutos antes. Al entrar tienes unos minutos para calentar.</p></div>`;
+const explica=h=>`<div class="g ata exp"><h3>Cómo funcionan los <i>horarios</i></h3><p>Como en el tenis: la primera salida es a las ${e(h)} y las demás son «No antes de» la hora indicada. La duración estimada es de 1 hora y media por pareja.</p><p>Si la ronda anterior se demora, sales apenas se libere tu bahía. Si se libera antes, puedes calentar o empezar a jugar antes de tu hora asignada.</p><p>Llega 20 minutos antes. Al entrar tienes unos minutos para calentar.</p></div>`;
 const tees=T=>{const O=[...T.P].sort((a,b)=>a.k-b.k),nom=p=>`<span class="pj">${p.j.map(persona).join('')}</span>`;
  const hora=x=>x?.h?`<i>${x.na?'No antes de':'Hora fija'}</i>${e(x.h)}`:`<i>${PD}</i>`;
  return(T.dom?[1,0]:[0,1]).map((i,n)=>{const c=C[i],L=salidas(T,i),van=i?T.cerrado&&T.P.filter(p=>p.g==='pasa'):O,G=[];
