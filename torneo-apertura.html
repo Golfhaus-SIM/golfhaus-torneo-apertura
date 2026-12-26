@@ -4,7 +4,7 @@ permalink: /
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>Torneo de Apertura GOLFHAUS</title>
-<meta name="version" content="3a95ffa7">
+<meta name="version" content="18911224">
 <meta property="og:title" content="Torneo de Apertura GOLFHAUS">
 <meta property="og:description" content="Posiciones en vivo, 26 y 27 de diciembre">
 <meta name="theme-color" content="#172B1C">
@@ -156,6 +156,24 @@ summary::-webkit-details-marker{display:none}
 .boc .hcp thead th{padding-block:6px 8px}
 .boc .hcp tbody th{font-size:clamp(13.5px,3.9vw,15px)}.boc .hcp tbody tr:last-child>*{border-bottom:0;padding-bottom:0}
 .boc .hcp .bo{margin-top:0;padding:1px 9px 0;font-size:13px;line-height:20px}
+/* Cómo se calculan los golpes: se abre al tocar */
+.cal{padding:0 14px;border-top:1px solid var(--l)}
+.cal[open]{padding-bottom:26px}
+.cal summary{position:relative;padding:18px 34px 19px 0}
+.cal h3{padding:0;border:0}
+.cal summary .fl{position:absolute;right:3px;top:26px}
+.cal .fo{display:block;margin:6px 0 0;font:italic 400 17.5px/1.35 var(--ti);color:var(--ve)}
+.cal summary small{display:block;margin-top:3px;font-size:12.5px;color:var(--t2)}
+.cal[open] summary .fo,.cal[open] summary small{display:none}
+.cal[open] summary{padding-bottom:0}
+.cal h4{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-size:15px;font-weight:500;line-height:1.3}
+.cal h4 span{display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid var(--l2);border-radius:50%;font-size:12.5px;font-weight:400}
+.cal p{margin:7px 0 0;font-size:14px;line-height:1.5}
+.cal dl{margin-top:5px}
+.cal dl>div{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0}
+.cal dt{font:italic 400 16.5px/1.3 var(--ti)}
+.cal .eje{margin-top:20px;padding:13px 14px 14px;background:rgba(33,103,49,.08)}
+.cal .eje b{display:block;font-weight:500;color:var(--ve)}
 .verdes{background:rgba(33,103,49,.2)}.azules{background:var(--ce)}.blancas{box-shadow:inset 0 0 0 1px var(--l2)}
 .fr{display:inline-flex;align-items:center;line-height:1}
 .fr i{font-style:normal;font-size:13px;color:var(--t2);transform:translateY(-6px)}
@@ -413,8 +431,17 @@ const index=j=>{if(j.i!=null)return j.i;if(j.h==null)return null;const[r,s,p]=cl
 /* Las bochas del torneo se emparejan por distancia con las del Condado y Arrayanes, no por color. Sale de "tee" de cada cancha. */
 const bocha=t=>`<small class="bo ${t[0].toLowerCase()}">${t[0]}</small>`;
 const equivale=`<div class="g ata boc"><h3>Qué bochas te <i>tocan</i></h3><p>Se escogen por distancia, no por color. Las azules de Payne’s Valley son como las blancas de acá.</p><table class="hcp"><thead><tr><th scope="col">Condado y Arrayanes</th>${C.map(c=>`<th scope="col"><b>${c.dia}</b>${c.n}</th>`).join('')}</tr></thead><tbody>${[['blancas',1],['azules',0]].map(([n,k])=>`<tr><th scope="row">Si juegas de ${n}</th>${C.map(c=>`<td>${bocha(c.tee[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+/* Fórmula y para qué sirve cada parte. El ejemplo sale de los datos de la cancha del sábado. Si cambia el 0,9, cambiarlo aquí y en Reglas */
+const formula=(()=>{const c=C[0],t=c.tee[1],dec=x=>x.toFixed(1).replace('.',','),hc=i=>i*t[2]/113+parseFloat(t[1].replace(',','.'))-suma(c.par,0,18),a=hc(10),b=hc(20),g=(a*.35+b*.15)*.9,
+ F='(más bajo × 0,35 + más alto × 0,15) × 0,9',partes=L=>`<dl>${L.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,paso=(n,k,f)=>`<h4><span>${n}</span>${k}</h4><span class="fo">${f}</span>`;
+ return`<details class="g ata cal"><summary><h3>Cómo se calculan los <i>golpes</i></h3><span class="fo">${F}</span><small>Toca para ver qué hace cada parte</small><svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>`
+ +paso(1,'Tu index','(HCP − (rating − par)) × 113 ÷ slope')+`<p>Quita la dificultad de tu club y deja solo tu nivel, para compararte en cualquier cancha. Usa el rating, el par y el slope de tu club. Si ya tienes index, este paso no hace falta.</p>`
+ +paso(2,'Tu HCP en la cancha del día','Index × slope ÷ 113 + (rating − par)')+partes([['Index','Tu nivel de juego. Es el punto de partida.'],['Slope','Cuánto más le cuesta la cancha a un handicap alto. Más slope, más golpes.'],['113','El slope de una cancha estándar. Es la medida para comparar.'],['Rating − par','El rating es el score que haría ahí un handicap 0. Si es menor que el par, te quita golpes; si es mayor, te da.']])
+ +paso(3,'Los golpes de la pareja',F)+partes([['Más bajo × 0,35','El 35% del HCP más bajo de los dos. Pesa más porque su bola se usa más seguido.'],['Más alto × 0,15','El 15% del HCP más alto. También aporta, pero menos.'],['× 0,9','El ajuste de GOLFHAUS por jugar en simulador. Quita un 10%.'],['Redondeo','Solo al final. La lista muestra el HCP redondeado, pero el cálculo usa sus decimales.']])
+ +`<p>El 35% y el 15% son los porcentajes que recomienda la USGA para scramble en parejas.</p>`
+ +`<p class="eje"><b>Ejemplo del sábado</b>Index 10 y 20, desde las ${t[0].toLowerCase()} de ${c.n}. El HCP del día sale ${dec(a)} y ${dec(b)}.<br>(${dec(a)} × 0,35 + ${dec(b)} × 0,15) × 0,9 = ${dec(g)}. La pareja recibe ${Math.round(g)} golpes.</p></details>`})();
 const handicaps=D=>{const cel=x=>`<td>${x}</td>`,sig=x=>x==null?'–':x<0?'+'+-x:x;
- return equivale+`<div class="est"><b>Handicaps</b><span>Por jugador y por pareja</span></div><div class="tab"><table class="hcp"><thead><tr><th scope="col">Jugador</th>${C.map(c=>`<th scope="col"><b>${c.dia}</b>${c.n}<span class="fr"><i>Index</i><s>/</s><b>HCP</b></span></th>`).join('')}</tr></thead>`
+ return equivale+formula+`<div class="est"><b>Handicaps</b><span>Por jugador y por pareja</span></div><div class="tab"><table class="hcp"><thead><tr><th scope="col">Jugador</th>${C.map(c=>`<th scope="col"><b>${c.dia}</b>${c.n}<span class="fr"><i>Index</i><s>/</s><b>HCP</b></span></th>`).join('')}</tr></thead>`
  +D.parejas.map(p=>'<tbody>'+p.j.map((n,k)=>{const j=p.x?.[k]||{},i=index(j),az=j.s==='azules';
   return`<tr><th scope="row"><span class="nb${n===PD?' pd':''}">${e(n)}</span>${n===PD||i!=null?'':`<small>${PD}</small>`}</th>`+C.map(c=>{if(i==null)return cel('–');const t=c.tee[az?0:1],h=Math.round(i*t[2]/113+parseFloat(t[1].replace(',','.'))-suma(c.par,0,18));
    return cel(`<span class="fr"><i>${(i<0?'+':'')+Math.abs(i).toFixed(1).replace('.',',')}</i><s>/</s><b>${sig(h)}</b></span>${bocha(t)}`)}).join('')+'</tr>'}).join('')
@@ -441,13 +468,13 @@ const ajusta=()=>{const c=document.documentElement.classList;c.remove('angosto')
 const borde=s=>s.parentNode.classList.toggle('fin',s.scrollLeft+s.clientWidth>=s.scrollWidth-2);
 
 const pinta=D=>{const T=calcula(D),k=x=>x.dataset.k,donde={};
- const ab=new Set($('pos').firstChild?todos('details[open]').map(k):leer('abiertas')||[]);
- for(const d of todos('details[open]'))donde[k(d)]=[...d.querySelectorAll('.sc')].map(s=>s.scrollLeft);
+ const ab=new Set($('pos').firstChild?todos('#pos details[open]').map(k):leer('abiertas')||[]);
+ for(const d of todos('#pos details[open]'))donde[k(d)]=[...d.querySelectorAll('.sc')].map(s=>s.scrollLeft);
  const foco=document.activeElement?.closest?.('details')?.dataset.k;
  $('pos').innerHTML=lista(T);
- for(const d of todos('details')){d.open=ab.has(k(d));d.querySelectorAll('.sc').forEach((s,i)=>{if(donde[k(d)])s.scrollLeft=donde[k(d)][i]||0;borde(s);s.addEventListener('scroll',()=>borde(s),{passive:true})});
-  d.addEventListener('toggle',()=>{d.querySelectorAll('.sc').forEach(borde);guarda('abiertas',todos('details[open]').map(k))});if(foco===k(d))d.firstChild.focus({preventScroll:true})}
- const x0=[...$('can').querySelectorAll('.sc')].map(s=>s.scrollLeft);$('tee').innerHTML=tees(T);$('hcp').innerHTML=handicaps(D);$('can').innerHTML=canchas(T);
+ for(const d of todos('#pos details')){d.open=ab.has(k(d));d.querySelectorAll('.sc').forEach((s,i)=>{if(donde[k(d)])s.scrollLeft=donde[k(d)][i]||0;borde(s);s.addEventListener('scroll',()=>borde(s),{passive:true})});
+  d.addEventListener('toggle',()=>{d.querySelectorAll('.sc').forEach(borde);guarda('abiertas',todos('#pos details[open]').map(k))});if(foco===k(d))d.firstChild.focus({preventScroll:true})}
+ const x0=[...$('can').querySelectorAll('.sc')].map(s=>s.scrollLeft);$('tee').innerHTML=tees(T);const cal=$('hcp').querySelector('.cal')?.open;$('hcp').innerHTML=handicaps(D);if(cal)$('hcp').querySelector('.cal').open=true;$('can').innerHTML=canchas(T);
  $('can').querySelectorAll('.sc').forEach((s,i)=>{s.scrollLeft=x0[i]||0;borde(s);s.addEventListener('scroll',()=>borde(s),{passive:true})});
  $('cupos').textContent=T.cupos;$('ronda').textContent=D.fin?'Resultado final':T.dom?'Final':'Ronda 1';$('cancha').textContent=C[T.dom?1:0].n;
  const a=$('act');a.textContent=D.act?(D.fin?'':'En vivo ')+D.act:'Score neto';a.classList.toggle('vivo',!!D.act&&!D.fin);
