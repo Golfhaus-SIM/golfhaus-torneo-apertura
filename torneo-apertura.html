@@ -4,7 +4,7 @@ permalink: /
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>Torneo de Apertura GOLFHAUS</title>
-<meta name="version" content="18911224">
+<meta name="version" content="8f8cf557">
 <meta property="og:title" content="Torneo de Apertura GOLFHAUS">
 <meta property="og:description" content="Posiciones en vivo, 26 y 27 de diciembre">
 <meta name="theme-color" content="#172B1C">
@@ -323,7 +323,7 @@ dd{font-size:14px;line-height:1.5}
 {"j":["Juan Ignacio Moncayo","Carlos Moncayo"],"x":[{"h":28,"c":"arrayanes"},{"h":20,"c":"arrayanes"}],"h":[9,9],"r":[[4,4,4,4,3,4,4,6,6,5,5,4,6,5,5,3,7,6],null]},
 {"j":["Alfredo Morales","Sebastián Morales"],"x":[{"h":16,"c":"qtgcb"},{"h":45,"c":"qtgcb"}],"h":[9,10],"r":[[4,3,4,5,3,4,5,4,5,4,4,4,6,4,4,3,5,5],null]},
 {"j":["David Herrera Espinosa","Iñaki Muñoz"],"x":[{"i":8.0,"s":"azules"},{"i":8.1,"s":"azules"}],"h":[4,4],"r":[[4,3,4,4,3,4,4,4,4,4,3,4,5,4,4,3,4,4],null]},
-{"j":["Mauricio Moncayo","Mauricio Moncayo"],"x":[{"h":29,"c":"arrayanes"},{"h":31,"c":"arrayanes"}],"h":[11,12],"r":[null,null]},
+{"j":["Mauricio Moncayo","Mauricio Moncayo"],"x":[{"h":29,"c":"arrayanes"},{"h":31,"c":"arrayanes"}],"h":[11,12],"nj":true,"r":[null,null]},
 {"j":["José María Proaño","Pedro Andrade"],"x":[{"i":22.0},{"i":7.0,"s":"azules"}],"h":[6,6],"r":[[5,4,4,4,4,4,3,5,4,5,5,3,5,5,4,3,5,5],null]},
 {"j":["José María Rumazo","Joaquín Aguilar"],"x":[{"h":30,"c":"qtgcb"},{"h":23,"c":"qtgcb"}],"h":[9,10],"r":[null,null]},
 {"j":["Patricio Aguilar","Rodrigo Aguilar"],"x":[{"h":45,"c":"qtgcb"},{"h":23,"c":"qtgcb"}],"h":[11,12],"r":[null,null]}
@@ -370,14 +370,14 @@ const ronda=(r,h,c)=>{const o={n:0,bruto:0,usa:0,neto:0};if(!r)return o;
 const calcula=D=>{const dom=D.dia==='dom',cupos=D.corte||6;
  const P=D.parejas.map((p,k)=>{const R=C.map((c,i)=>ronda(p.r[i],p.h[i],c));return{...p,k,R}}),S=P.filter(p=>p.R[0].n);
  for(const p of P){const x=p.R[0].neto,mejor=S.filter(q=>q.R[0].neto<x).length,igual=S.filter(q=>q.R[0].neto===x).length;
-  p.g=p.final===true?'pasa':p.final===false?'fuera':!p.R[0].n?(dom?'fuera':'espera'):mejor+igual<=cupos?'pasa':mejor>=cupos?'fuera':'empate';
+  p.g=p.nj?'nj':p.final===true?'pasa':p.final===false?'fuera':!p.R[0].n?(dom?'fuera':'espera'):mejor+igual<=cupos?'pasa':mejor>=cupos?'fuera':'empate';
   p.x=dom&&p.g==='pasa'?x+p.R[1].neto:x}
  for(const p of P){const fin=dom&&p.g==='pasa',L=fin?P.filter(q=>q.g==='pasa'):S,y=q=>fin?q.x+(q.des??9)/100:q.R[0].neto,m=L.filter(q=>y(q)<y(p)).length;
   p.pos=L.includes(p)?(L.filter(q=>y(q)===y(p)).length>1?'T':'')+(m+1):'';p.uno=!!p.pos&&m===0&&p.g==='pasa'}
- const o={pasa:0,empate:1,fuera:2,espera:3},i=dom?1:0;
+ const o={pasa:0,empate:1,fuera:2,espera:3,nj:4},i=dom?1:0;
  P.sort((a,b)=>o[a.g]-o[b.g]||a.x-b.x||dom&&(a.des??9)-(b.des??9)||b.R[i].n-a.R[i].n||a.k-b.k);
  const orden=S.map(p=>p.R[0].neto).sort((a,b)=>a-b);
- return{D,P,dom,cupos,empezo:S.length>0,cerrado:dom||P.every(p=>p.R[0].n===18||p.final!=null),corte:orden[cupos-1],libres:cupos-P.filter(p=>p.g==='pasa').length}};
+ return{D,P,dom,cupos,empezo:S.length>0,cerrado:dom||P.every(p=>p.nj||p.R[0].n===18||p.final!=null),corte:orden[cupos-1],libres:cupos-P.filter(p=>p.g==='pasa').length}};
 
 const marca=(g,par)=>{const d=g-par;return`<span class="m ${d<-1?'b2':d<0?'b1':d>1?'o2':d?'o1':''}">${e(g)}</span>`};
 const tr=(k,t,f,a,b,z,ya=-1)=>{const q=k==='h'?'th':'td';return`<tr class="${k}"><th scope="row">${t}</th>`+[...Array(18)].map((_,j)=>`<${q}${j===ya?' class="ya"':''}>${f(j)}</${q}>`+(j===8?`<${q} class="s">${a}</${q}>`:'')).join('')+`<${q} class="s">${b}</${q}><${q} class="s">${z}</${q}></tr>`};
@@ -395,7 +395,7 @@ const tarjeta=(p,T)=>C.map((c,i)=>{if(i&&T.dom&&p.g==='fuera')return'';
  +`<p class="res">${x.map(y=>`<span>${y}</span>`).join('')}</p></div>`}).join('');
 
 const num=(x,ok,k='')=>`<span class="n ${k}${k&&ok&&x<0?' baja':''}${ok?'':' nada'}">${ok?v(x):'–'}</span>`;
-const fila=(p,T)=>{const o=p.R[T.dom?1:0],hoy=(!T.dom||p.g!=='fuera')&&o.n,t=salidas(T,T.dom?1:0).find(x=>x.p.includes(p.k+1)),sale=t?.h&&e(t.h);
+const fila=(p,T)=>{const o=p.R[T.dom?1:0],hoy=(!T.dom||p.g!=='fuera')&&o.n,t=salidas(T,T.dom?1:0).find(x=>x.p.includes(p.k+1)),sale=!p.nj&&t?.h&&e(t.h);
  return`<details class="p ${p.g}${p.uno?' uno':''}" data-k="${e(p.j.join('|'))}"><summary><span class="f"><span class="pos">${p.pos}</span><span class="nom">${p.j.map(persona).join('')}${T.dom?p.des===1?'<small>Ganó en el hoyo 19</small>':'':p.final===true?'<small>Pasó en el hoyo 19</small>':''}</span>`
  +num(p.x,p.R[0].n+p.R[1].n,'tot')+`<span class="n${hoy?'':sale?' sale':' nada'}">${!hoy?sale||'–':o.n===18?'F':o.n}</span>`+num(o.neto,hoy)
  +`<svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></summary><div class="t">${tarjeta(p,T)}</div></details>`};
@@ -404,12 +404,12 @@ const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=L=>L.map(p=>fila(p,T)).
  const enc=`<div class="f enc"><span>Pos</span><span>Pareja</span><span>Tot</span><span>Thru</span><span><b>R${T.dom?2:1}</b></span></div>`;
  const corte=(a,b='')=>`<h2 class="banda corte">${a}${b?`<span>${b}</span>`:''}</h2>`,suben=`Pasan las ${T.cupos} mejores`;
  if(!T.empezo)return enc+filas(T.P)+corte('Corte',suben);
- const em=de('empate'),fu=de('fuera'),es=de('espera');
+ const em=de('empate'),fu=de('fuera'),es=de('espera'),nj=de('nj');
  const va=de('pasa'),podio=T.dom&&va.every(p=>p.R[1].n===18)?va.filter(p=>/^T[1-3]$/.test(p.pos)):[];
  return enc+(podio.length?`<h2 class="banda duda">Empate en el ${podio[0].pos==='T1'?'primer lugar':'podio'}<span>Se define en el hoyo 19</span></h2>`:'')+filas(va)
  +(em.length?`<h2 class="banda duda">Empate: ${T.libres} ${T.libres===1?'cupo':'cupos'} para ${em.length}<span>Se define en el hoyo 19</span></h2>`+filas(em):'')
  +(T.dom?(fu.length?corte('No pasaron el corte'):''):T.corte==null?corte('Corte',suben):corte((T.cerrado?'Corte ':'Corte proyectado ')+v(T.corte),suben))+filas(fu)
- +(es.length?`<h2 class="banda">Por salir</h2>`+filas(es):'')};
+ +(es.length?`<h2 class="banda">Por salir</h2>`+filas(es):'')+(nj.length?`<h2 class="banda">No jugó</h2>`+filas(nj):'')};
 
 /* Tee times. "tee": {"sab":[{"h":"9:30","b":1,"p":[3]}],"dom":[]}. h = hora asignada, b = bahía, p = número de la pareja en la lista de datos. Los que tienen la misma hora van en la misma fila, cada pareja en su bahía. */
 const salidas=(T,i)=>T.D.tee?.[i?'dom':'sab']||[];
