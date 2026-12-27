@@ -4,7 +4,7 @@ permalink: /
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>Torneo de Apertura GOLFHAUS</title>
-<meta name="version" content="c340080e">
+<meta name="version" content="3f00e0e8">
 <meta property="og:title" content="Torneo de Apertura GOLFHAUS">
 <meta property="og:description" content="Posiciones en vivo, 26 y 27 de diciembre">
 <meta name="theme-color" content="#172B1C">
@@ -85,6 +85,7 @@ summary::-webkit-details-marker{display:none}
 #ctp .f{grid-template-columns:42px minmax(0,1fr) auto}
 #ctp .p .f{min-height:58px;padding-right:16px}
 #ctp .tot{display:block;align-self:center;text-align:right;line-height:1.25;white-space:nowrap}#ctp .tot small{display:block;font-size:12.5px;font-weight:400;color:var(--t2)}
+#ctp .fuera .tot{font-size:14px;font-weight:400;color:var(--t2)}#ctp .fuera .pos{background:none;color:var(--t2)}
 .hor{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
 .hor th,.hor td{padding:11px 2px 11px 8px;border-bottom:1px solid var(--l)}
 .hor th:first-child{width:66px}
@@ -303,7 +304,7 @@ dd{font-size:14px;line-height:1.5}
 </section>
 </main>
 <script type="application/json" id="datos">
-{"dia":"dom","act":"12:11","corte":6,"fin":false,"tee":{"sab":[
+{"dia":"dom","act":"12:36","corte":6,"fin":false,"tee":{"sab":[
 {"h":"8:00","b":1,"p":[8]},
 {"h":"8:00","b":2,"p":[2]},
 {"h":"9:30","b":1,"p":[3]},
@@ -339,7 +340,11 @@ dd{font-size:14px;line-height:1.5}
 ],
 "ctp":[
 {"n":"Juan Pedro Faini","yd":8.1},
-{"n":"Thiago Valencia","yd":4.4}]}
+{"n":"Thiago Valencia","yd":4.4},
+{"n":"Iñaki Muñoz","fuera":true},
+{"n":"David Herrera Espinosa","fuera":true},
+{"n":"Alfredo Morales","fuera":true},
+{"n":"Sebastián Morales","fuera":true}]}
 </script>
 <script>
 {
@@ -505,8 +510,8 @@ const pinta=D=>{const T=calcula(D),k=x=>x.dataset.k,donde={};
  $('can').querySelectorAll('.sc').forEach((s,i)=>{s.scrollLeft=x0[i]||0;borde(s);s.addEventListener('scroll',()=>borde(s),{passive:true})});
  $('cupos').textContent=T.cupos;$('ronda').textContent=D.fin?'Resultado final':T.dom?'Final':'Ronda 1';$('cancha').textContent=C[T.dom?1:0].n;
  const a=$('act');a.textContent=D.act?(D.fin?'':'En vivo ')+D.act:'Score neto';a.classList.toggle('vivo',!!D.act&&!D.fin);
- const Q=(D.ctp||[]).map(x=>({...x,m:x.yd!=null?x.yd*36:x.pies*12+(x.pulg||0)})).sort((a,b)=>a.m-b.m);
- $('ctp').innerHTML=`<div class="f enc"><span>Pos</span><span>Jugador</span><span style="padding-right:14px">Distancia</span></div>`+(Q.length?Q.map(x=>{const n=Q.filter(y=>y.m<x.m).length+1;return`<div class="p pasa${n===1?' uno':''}"><div class="f"><span class="pos">${n}</span><span class="nom"><span>${e(x.n)}</span></span><span class="n tot">${(x.m/36).toFixed(1).replace('.',',')} yd<small>${(p=>`${Math.floor(p/12)}'${p%12}"`)(Math.round(x.m))}</small></span></div></div>`}).join(''):'<p class="vacio">Se juega el domingo</p>');
+ const Q=(D.ctp||[]).map(x=>({...x,m:x.fuera?1e9:x.yd!=null?x.yd*36:x.pies*12+(x.pulg||0)})).sort((a,b)=>a.m-b.m);
+ $('ctp').innerHTML=`<div class="f enc"><span>Pos</span><span>Jugador</span><span style="padding-right:14px">Distancia</span></div>`+(Q.length?Q.map(x=>{const n=Q.filter(y=>y.m<x.m).length+1;return`<div class="p pasa${x.fuera?' fuera':n===1?' uno':''}"><div class="f"><span class="pos">${x.fuera?'–':n}</span><span class="nom"><span>${e(x.n)}</span></span>${x.fuera?'<span class="tot">Fuera del green</span>':`<span class="n tot">${(x.m/36).toFixed(1).replace('.',',')} yd<small>${(p=>`${Math.floor(p/12)}'${p%12}"`)(Math.round(x.m))}</small></span>`}</div></div>`}).join(''):'<p class="vacio">Se juega el domingo</p>');
  ajusta()};
 pinta(JSON.parse($('datos').textContent));
 
