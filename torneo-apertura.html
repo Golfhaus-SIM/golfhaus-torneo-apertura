@@ -4,7 +4,7 @@ permalink: /
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>Torneo de Apertura GOLFHAUS</title>
-<meta name="version" content="c7186d0d">
+<meta name="version" content="8a6cba88">
 <meta property="og:title" content="Torneo de Apertura GOLFHAUS">
 <meta property="og:description" content="Posiciones en vivo, 26 y 27 de diciembre">
 <meta name="theme-color" content="#172B1C">
@@ -281,6 +281,7 @@ dd{font-size:14px;line-height:1.5}
 <div><dt>El corte</dt><dd>Las <span id="cupos">6</span> mejores parejas pasan a la final.</dd></div>
 <div><dt>Domingo 27</dt><dd>Final en TPC Scottsdale, desde las 9:30. Las parejas que pasaron empiezan de cero.</dd></div>
 <div><dt>Gana</dt><dd>La pareja con menos golpes el domingo, ya restado su handicap. El score del sábado no se suma.</dd></div>
+<div><dt>Acumulado</dt><dd>La suma neta del sábado y el domingo, entre las parejas de la final. Tiene un ganador honorario.</dd></div>
 <div><dt>Closest to the pin</dt><dd>Domingo, hoyo 16. Es por persona: gana el tiro de salida que quede más cerca del hoyo.</dd></div>
 <div><dt>Bochas</dt><dd>Azules: Mateo Morales, Santiago Morales, Andrew Draper, David Herrera Espinosa, Iñaki Muñoz y Pedro Andrade. Blancas: todos los demás.<br>En GSPro, Payne’s Valley usa otros colores: escoge verdes si juegas de azules, y azules si juegas de blancas.</dd></div>
 <div><dt>Mulligans</dt><dd>No hay.</dd></div>
@@ -383,6 +384,9 @@ const calcula=D=>{const dom=D.dia==='dom',cupos=D.corte||6;
  const lugar=(L,y,k)=>{for(const p of P)p[k]=L.includes(p)?(L.filter(q=>y(q)===y(p)).length>1?'T':'')+(L.filter(q=>y(q)<y(p)).length+1):''};
  lugar(S,q=>q.R[0].neto+q.des1/100,'ps');
  if(dom)lugar(P.filter(q=>q.g==='pasa'&&q.R[1].n),q=>q.R[1].neto+(q.des??9)/100,'pos');else for(const p of P)p.pos=p.ps;
+ /* Acumulado honorario: neto del sábado + neto del domingo, solo las de la final */
+ for(const p of P)p.ac=p.R[0].neto+p.R[1].neto;
+ lugar(dom?P.filter(q=>q.g==='pasa'):[],q=>q.ac,'pa');
  const turno=p=>{const i=(D.tee?.dom||[]).findIndex(x=>x.p.includes(p.k+1));return i<0?99:i};
  for(const p of P)p.uno=/^T?1$/.test(p.pos)&&p.g==='pasa';
  const o={pasa:0,empate:1,fuera:2,espera:3,nj:4};
@@ -394,7 +398,7 @@ const marca=(g,par)=>{const d=g-par;return`<span class="m ${d<-1?'b2':d<0?'b1':d
 const tr=(k,t,f,a,b,z,ya=-1)=>{const q=k==='h'?'th':'td';return`<tr class="${k}"><th scope="row">${t}</th>`+[...Array(18)].map((_,j)=>`<${q}${j===ya?' class="ya"':''}>${f(j)}</${q}>`+(j===8?`<${q} class="s">${a}</${q}>`:'')).join('')+`<${q} class="s">${b}</${q}><${q} class="s">${z}</${q}></tr>`};
 const hoyos=(c,ya)=>tr('h','Hoyo',j=>j+1,'Out','In','Tot',ya)+tr('','Par',j=>c.par[j],suma(c.par,0,9),suma(c.par,9,18),suma(c.par,0,18),ya);
 const desliza=(t,filas)=>`<div class="sw"><div class="sc" tabindex="0" role="region" aria-label="${t}, hoyos 1 a 18"><table>${filas}</table></div><button type="button" class="mas" aria-label="Ver más hoyos"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5"/></svg></button></div>`;
-const tarjeta=(p,T,ver)=>C.map((c,i)=>{if(T.dom&&i!==ver)return'';
+const tarjeta=(p,T,ver)=>C.map((c,i)=>{if(T.dom&&ver<2&&i!==ver)return'';
  const r=p.r[i],h=p.h[i],o=p.R[i],L=Array.isArray(r)?r:[],lleno=(a,b)=>{const x=L.slice(a,b);return x.length===b-a&&x.every(g=>g!=null)?suma(x,0,9):null};
  const ida=lleno(0,9)??r?.ida,vue=lleno(9,18)??r?.vuelta;
  const jug=L.map((g,j)=>g==null?-1:j).filter(j=>j>=0),ya=jug.length&&jug.length<18?jug[jug.length-1]:-1;
@@ -412,6 +416,11 @@ const fila=(p,T,i=T.dom?1:0)=>{const o=p.R[i],hoy=!!o.n,t=salidas(T,i).find(x=>x
  +num(o.neto,hoy,'tot')+`<span class="n${hoy?'':sale?' sale':' nada'}">${!hoy?sale||'–':o.n===18?'F':o.n}</span><span class="n${hoy?'':' nada'}">${hoy?o.bruto:'–'}</span>`
  +`<svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></summary><div class="t">${tarjeta(p,T,i)}</div></details>`};
 
+const filaAc=(p,T)=>{const juega=T.P.some(q=>q.R[1].n);
+ return`<details class="p pasa${juega&&/^T?1$/.test(p.pa)?' uno':''}" data-k="2|${e(p.j.join('|'))}"><summary><span class="f"><span class="pos">${p.pa}</span><span class="nom">${p.j.map(persona).join('')}</span>`
+ +num(p.ac,true,'tot')+num(p.R[0].neto,true)+num(p.R[1].neto,!!p.R[1].n)
+ +`<svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></summary><div class="t">${tarjeta(p,T,2)}</div></details>`};
+
 const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=(L,i)=>L.map(p=>fila(p,T,i)).join('');
  const enc='<div class="f enc"><span>Pos</span><span>Pareja</span><span>Neto</span><span>Thru</span><span>Bruto</span></div>';
  const banda=(a,b,k='')=>`<h2 class="banda ${k}">${a}${b?`<span>${b}</span>`:''}</h2>`,suben=`Pasan las ${T.cupos} mejores`;
@@ -419,6 +428,8 @@ const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=(L,i)=>L.map(p=>fila(p,
  if(!T.empezo)return enc+filas(T.P)+banda('Corte',suben,'corte');
  if(T.dom){const podio=va.every(p=>p.R[1].n===18)?va.filter(p=>/^T[1-3]$/.test(p.pos)):[],sab=[...va].sort((a,b)=>a.R[0].neto-b.R[0].neto||a.des1-b.des1);
   return banda('Empieza de cero','Gana el mejor neto de hoy')+enc+(podio.length?banda(`Empate en el ${podio[0].pos==='T1'?'primer lugar':'podio'}`,'Se define en el hoyo 19','duda'):'')+filas(va,1)
+  +'<div class="est cla"><b>Acumulado</b><span>Sábado + domingo</span><span class="act">Honorario</span></div><div class="f enc"><span>Pos</span><span>Pareja</span><span>Total</span><span>Sáb</span><span>Dom</span></div>'
+  +[...va].sort((a,b)=>a.ac-b.ac||b.R[1].n-a.R[1].n||a.k-b.k).map(p=>filaAc(p,T)).join('')
   +`<div class="est cla"><b>Clasificación</b><span>Sábado, ${C[0].n}</span></div>`+enc+filas(sab,0)+banda('Corte '+v(T.corte),`Pasaron las ${T.cupos} mejores`,'corte')+filas(fu,0)+fuera}
  return enc+filas(va)+(em.length?banda(`Empate: ${T.libres} ${T.libres===1?'cupo':'cupos'} para ${em.length}`,'Se define en el hoyo 19','duda')+filas(em):'')
  +(T.corte==null?banda('Corte',suben,'corte'):banda((T.cerrado?'Corte ':'Corte proyectado ')+v(T.corte),suben,'corte'))+filas(fu)
