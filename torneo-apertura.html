@@ -4,7 +4,7 @@ permalink: /
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
 <title>Torneo de Apertura GOLFHAUS</title>
-<meta name="version" content="4e5de12b">
+<meta name="version" content="c7186d0d">
 <meta property="og:title" content="Torneo de Apertura GOLFHAUS">
 <meta property="og:description" content="Posiciones en vivo, 26 y 27 de diciembre">
 <meta name="theme-color" content="#172B1C">
@@ -220,6 +220,7 @@ dd{font-size:14px;line-height:1.5}
 .par2{display:grid;grid-template-columns:1fr 1fr;padding:26px 0 40px}
 .par2 .lug{padding:0 16px}.par2 .lug+.lug{border-left:1px solid var(--l)}
 @media(min-width:620px){.uno1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;padding:46px 36px 50px}.uno1 .gc{width:100%;max-width:440px;margin:0}.dos2{grid-template-columns:minmax(0,1fr) 190px;padding:32px 36px}.par2 .lug{padding:0 36px}}
+.cla{margin-top:26px;border-top:1px solid var(--l2)}
 /* Tarjeta: 18 hoyos en una fila que se desliza */
 .t{padding:16px 14px 20px;background:var(--ces);border-top:1px solid var(--l)}
 .c+.c{margin-top:22px}
@@ -276,10 +277,10 @@ dd{font-size:14px;line-height:1.5}
 <div class="est"><b>Reglas</b><span>Scramble en parejas, score neto</span></div>
 <div class="g ata"><h3>Cómo se <i>juega</i></h3><dl>
 <div><dt>Scramble</dt><dd>Los dos pegan cada tiro. Escogen la mejor bola y ambos juegan el siguiente desde ahí.</dd></div>
-<div><dt>Sábado 26</dt><dd>Primera ronda, con todas las parejas. Payne’s Valley, desde las 8:00.</dd></div>
+<div><dt>Sábado 26</dt><dd>Clasificación, con todas las parejas. Payne’s Valley, desde las 8:00.</dd></div>
 <div><dt>El corte</dt><dd>Las <span id="cupos">6</span> mejores parejas pasan a la final.</dd></div>
-<div><dt>Domingo 27</dt><dd>Final en TPC Scottsdale, desde las 9:30.</dd></div>
-<div><dt>Gana</dt><dd>La pareja con menos golpes en las dos rondas, ya restado su handicap.</dd></div>
+<div><dt>Domingo 27</dt><dd>Final en TPC Scottsdale, desde las 9:30. Las parejas que pasaron empiezan de cero.</dd></div>
+<div><dt>Gana</dt><dd>La pareja con menos golpes el domingo, ya restado su handicap. El score del sábado no se suma.</dd></div>
 <div><dt>Closest to the pin</dt><dd>Domingo, hoyo 16. Es por persona: gana el tiro de salida que quede más cerca del hoyo.</dd></div>
 <div><dt>Bochas</dt><dd>Azules: Mateo Morales, Santiago Morales, Andrew Draper, David Herrera Espinosa, Iñaki Muñoz y Pedro Andrade. Blancas: todos los demás.<br>En GSPro, Payne’s Valley usa otros colores: escoge verdes si juegas de azules, y azules si juegas de blancas.</dd></div>
 <div><dt>Mulligans</dt><dd>No hay.</dd></div>
@@ -295,12 +296,12 @@ dd{font-size:14px;line-height:1.5}
 <div class="hy"><span class="pos">3</span><p>Golpes de la pareja<em>(más bajo × 0,35 + más alto × 0,15) × 0,9</em><small>Con el HCP del paso 2. El 0,9 es el ajuste por jugar en simulador.</small></p></div>
 <div class="txt"><p>Con HCP 8 y 18: (2,8 + 2,7) × 0,9 = 4,95. Se redondea y la pareja recibe 5 golpes.</p><p>Se restan en los hoyos más difíciles de la tarjeta, los que tienen un punto verde en Posiciones.</p></div></div>
 <div class="g agua"><h3>Si hay <i>empate</i></h3>
-<div class="hy"><span class="pos">19</span><p>Las parejas empatadas, en el corte o en el podio, juegan el hoyo 19 de Payne’s Valley en best ball y sin handicap: cada uno juega su bola y cuenta el mejor score de la pareja. Si vuelven a empatar, lo repiten hasta que haya un ganador.</p></div>
+<div class="hy"><span class="pos">19</span><p>Las parejas empatadas en el podio juegan el hoyo 19 de Payne’s Valley en best ball y sin handicap: cada uno juega su bola y cuenta el mejor score de la pareja. Si vuelven a empatar, lo repiten hasta que haya un ganador.</p></div>
 <div class="txt"><p><b>¿Por qué el 19?</b><br>Payne’s Valley tiene un hoyo extra que existe para eso: resolver lo que los 18 no definieron. Es un par 3 con green en isla, al pie de una pared de roca.</p><p>Se estrenó en 2020. Tiger Woods y Justin Thomas empataron 2-2 con Rory McIlroy y Justin Rose, se fueron al 19 y ganaron con el tiro de Thomas, a menos de 3 metros de la bandera.</p></div></div>
 </section>
 </main>
 <script type="application/json" id="datos">
-{"dia":"dom","act":"18:13","corte":6,"fin":false,"tee":{"sab":[
+{"dia":"dom","act":"","corte":6,"fin":false,"tee":{"sab":[
 {"h":"8:00","b":1,"p":[8]},
 {"h":"8:00","b":2,"p":[2]},
 {"h":"9:30","b":1,"p":[3]},
@@ -377,11 +378,15 @@ const calcula=D=>{const dom=D.dia==='dom',cupos=D.corte||6;
  const P=D.parejas.map((p,k)=>{const R=C.map((c,i)=>ronda(p.r[i],p.h[i],c));return{...p,k,R}}),S=P.filter(p=>p.R[0].n);
  for(const p of P){const x=p.R[0].neto,mejor=S.filter(q=>q.R[0].neto<x).length,igual=S.filter(q=>q.R[0].neto===x).length;
   p.g=p.nj?'nj':p.final===true?'pasa':p.final===false?'fuera':!p.R[0].n?(dom?'fuera':'espera'):mejor+igual<=cupos?'pasa':mejor>=cupos?'fuera':'empate';
-  p.x=dom&&p.g==='pasa'?x+p.R[1].neto:x}
- for(const p of P){const fin=dom&&p.g==='pasa',L=fin?P.filter(q=>q.g==='pasa'):S,y=q=>fin?q.x+(q.des??9)/100:q.R[0].neto,m=L.filter(q=>y(q)<y(p)).length;
-  p.pos=L.includes(p)?(L.filter(q=>y(q)===y(p)).length>1?'T':'')+(m+1):'';p.uno=!!p.pos&&m===0&&p.g==='pasa'}
- const o={pasa:0,empate:1,fuera:2,espera:3,nj:4},i=dom?1:0;
- P.sort((a,b)=>o[a.g]-o[b.g]||a.x-b.x||dom&&(a.des??9)-(b.des??9)||b.R[i].n-a.R[i].n||a.k-b.k);
+  p.des1=p.final===true?0:p.final===false?1:0}
+ /* Sábado: clasificación (ps). Domingo: la final empieza de cero, solo cuenta el neto del domingo (pos) */
+ const lugar=(L,y,k)=>{for(const p of P)p[k]=L.includes(p)?(L.filter(q=>y(q)===y(p)).length>1?'T':'')+(L.filter(q=>y(q)<y(p)).length+1):''};
+ lugar(S,q=>q.R[0].neto+q.des1/100,'ps');
+ if(dom)lugar(P.filter(q=>q.g==='pasa'&&q.R[1].n),q=>q.R[1].neto+(q.des??9)/100,'pos');else for(const p of P)p.pos=p.ps;
+ const turno=p=>{const i=(D.tee?.dom||[]).findIndex(x=>x.p.includes(p.k+1));return i<0?99:i};
+ for(const p of P)p.uno=/^T?1$/.test(p.pos)&&p.g==='pasa';
+ const o={pasa:0,empate:1,fuera:2,espera:3,nj:4};
+ P.sort((a,b)=>o[a.g]-o[b.g]||(dom&&a.g==='pasa'?!a.R[1].n-!b.R[1].n||a.R[1].neto-b.R[1].neto||(a.des??9)-(b.des??9)||b.R[1].n-a.R[1].n||turno(a)-turno(b):a.R[0].neto-b.R[0].neto||a.des1-b.des1||b.R[0].n-a.R[0].n)||a.k-b.k);
  const orden=S.map(p=>p.R[0].neto).sort((a,b)=>a-b);
  return{D,P,dom,cupos,empezo:S.length>0,cerrado:dom||P.every(p=>p.nj||p.R[0].n===18||p.final!=null),corte:orden[cupos-1],libres:cupos-P.filter(p=>p.g==='pasa').length}};
 
@@ -389,7 +394,7 @@ const marca=(g,par)=>{const d=g-par;return`<span class="m ${d<-1?'b2':d<0?'b1':d
 const tr=(k,t,f,a,b,z,ya=-1)=>{const q=k==='h'?'th':'td';return`<tr class="${k}"><th scope="row">${t}</th>`+[...Array(18)].map((_,j)=>`<${q}${j===ya?' class="ya"':''}>${f(j)}</${q}>`+(j===8?`<${q} class="s">${a}</${q}>`:'')).join('')+`<${q} class="s">${b}</${q}><${q} class="s">${z}</${q}></tr>`};
 const hoyos=(c,ya)=>tr('h','Hoyo',j=>j+1,'Out','In','Tot',ya)+tr('','Par',j=>c.par[j],suma(c.par,0,9),suma(c.par,9,18),suma(c.par,0,18),ya);
 const desliza=(t,filas)=>`<div class="sw"><div class="sc" tabindex="0" role="region" aria-label="${t}, hoyos 1 a 18"><table>${filas}</table></div><button type="button" class="mas" aria-label="Ver más hoyos"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5"/></svg></button></div>`;
-const tarjeta=(p,T)=>C.map((c,i)=>{if(i&&T.dom&&p.g==='fuera')return'';
+const tarjeta=(p,T,ver)=>C.map((c,i)=>{if(T.dom&&i!==ver)return'';
  const r=p.r[i],h=p.h[i],o=p.R[i],L=Array.isArray(r)?r:[],lleno=(a,b)=>{const x=L.slice(a,b);return x.length===b-a&&x.every(g=>g!=null)?suma(x,0,9):null};
  const ida=lleno(0,9)??r?.ida,vue=lleno(9,18)??r?.vuelta;
  const jug=L.map((g,j)=>g==null?-1:j).filter(j=>j>=0),ya=jug.length&&jug.length<18?jug[jug.length-1]:-1;
@@ -401,21 +406,23 @@ const tarjeta=(p,T)=>C.map((c,i)=>{if(i&&T.dom&&p.g==='fuera')return'';
  +`<p class="res">${x.map(y=>`<span>${y}</span>`).join('')}</p></div>`}).join('');
 
 const num=(x,ok,k='')=>`<span class="n ${k}${k&&ok&&x<0?' baja':''}${ok?'':' nada'}">${ok?v(x):'–'}</span>`;
-const fila=(p,T)=>{const o=p.R[T.dom?1:0],hoy=(!T.dom||p.g!=='fuera')&&o.n,t=salidas(T,T.dom?1:0).find(x=>x.p.includes(p.k+1)),sale=!p.nj&&t?.h&&e(t.h);
- return`<details class="p ${p.g}${p.uno?' uno':''}" data-k="${e(p.j.join('|'))}"><summary><span class="f"><span class="pos">${p.pos}</span><span class="nom">${p.j.map(persona).join('')}${T.dom?p.des===1?'<small>Ganó en el hoyo 19</small>':'':p.final===true?'<small>Pasó en el hoyo 19</small>':''}</span>`
- +num(p.x,p.R[0].n+p.R[1].n,'tot')+`<span class="n${hoy?'':sale?' sale':' nada'}">${!hoy?sale||'–':o.n===18?'F':o.n}</span>`+num(o.neto,hoy)
- +`<svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></summary><div class="t">${tarjeta(p,T)}</div></details>`};
+const fila=(p,T,i=T.dom?1:0)=>{const o=p.R[i],hoy=!!o.n,t=salidas(T,i).find(x=>x.p.includes(p.k+1)),sale=!p.nj&&t?.h&&e(t.h),final=T.dom&&i;
+ const nota=final?p.des===1?'Ganó en el hoyo 19':'':p.final===true?'Ganó el desempate':'';
+ return`<details class="p ${p.g}${p.uno&&(final||!T.dom)?' uno':''}" data-k="${i}|${e(p.j.join('|'))}"><summary><span class="f"><span class="pos">${final?p.pos:p.ps}</span><span class="nom">${p.j.map(persona).join('')}${nota?`<small>${nota}</small>`:''}</span>`
+ +num(o.neto,hoy,'tot')+`<span class="n${hoy?'':sale?' sale':' nada'}">${!hoy?sale||'–':o.n===18?'F':o.n}</span><span class="n${hoy?'':' nada'}">${hoy?o.bruto:'–'}</span>`
+ +`<svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></summary><div class="t">${tarjeta(p,T,i)}</div></details>`};
 
-const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=L=>L.map(p=>fila(p,T)).join('');
- const enc=`<div class="f enc"><span>Pos</span><span>Pareja</span><span>Tot</span><span>Thru</span><span><b>R${T.dom?2:1}</b></span></div>`;
- const corte=(a,b='')=>`<h2 class="banda corte">${a}${b?`<span>${b}</span>`:''}</h2>`,suben=`Pasan las ${T.cupos} mejores`;
- if(!T.empezo)return enc+filas(T.P)+corte('Corte',suben);
- const em=de('empate'),fu=de('fuera'),es=de('espera'),nj=de('nj');
- const va=de('pasa'),podio=T.dom&&va.every(p=>p.R[1].n===18)?va.filter(p=>/^T[1-3]$/.test(p.pos)):[];
- return enc+(podio.length?`<h2 class="banda duda">Empate en el ${podio[0].pos==='T1'?'primer lugar':'podio'}<span>Se define en el hoyo 19</span></h2>`:'')+filas(va)
- +(em.length?`<h2 class="banda duda">Empate: ${T.libres} ${T.libres===1?'cupo':'cupos'} para ${em.length}<span>Se define en el hoyo 19</span></h2>`+filas(em):'')
- +(T.dom?(fu.length?corte('No pasaron el corte'):''):T.corte==null?corte('Corte',suben):corte((T.cerrado?'Corte ':'Corte proyectado ')+v(T.corte),suben))+filas(fu)
- +(es.length?`<h2 class="banda">Por salir</h2>`+filas(es):'')+(nj.length?`<h2 class="banda">No jugó</h2>`+filas(nj):'')};
+const lista=T=>{const de=g=>T.P.filter(p=>p.g===g),filas=(L,i)=>L.map(p=>fila(p,T,i)).join('');
+ const enc='<div class="f enc"><span>Pos</span><span>Pareja</span><span>Neto</span><span>Thru</span><span>Bruto</span></div>';
+ const banda=(a,b,k='')=>`<h2 class="banda ${k}">${a}${b?`<span>${b}</span>`:''}</h2>`,suben=`Pasan las ${T.cupos} mejores`;
+ const em=de('empate'),fu=de('fuera'),es=de('espera'),nj=de('nj'),va=de('pasa'),fuera=nj.length?banda('No jugó')+filas(nj,0):'';
+ if(!T.empezo)return enc+filas(T.P)+banda('Corte',suben,'corte');
+ if(T.dom){const podio=va.every(p=>p.R[1].n===18)?va.filter(p=>/^T[1-3]$/.test(p.pos)):[],sab=[...va].sort((a,b)=>a.R[0].neto-b.R[0].neto||a.des1-b.des1);
+  return banda('Empieza de cero','Gana el mejor neto de hoy')+enc+(podio.length?banda(`Empate en el ${podio[0].pos==='T1'?'primer lugar':'podio'}`,'Se define en el hoyo 19','duda'):'')+filas(va,1)
+  +`<div class="est cla"><b>Clasificación</b><span>Sábado, ${C[0].n}</span></div>`+enc+filas(sab,0)+banda('Corte '+v(T.corte),`Pasaron las ${T.cupos} mejores`,'corte')+filas(fu,0)+fuera}
+ return enc+filas(va)+(em.length?banda(`Empate: ${T.libres} ${T.libres===1?'cupo':'cupos'} para ${em.length}`,'Se define en el hoyo 19','duda')+filas(em):'')
+ +(T.corte==null?banda('Corte',suben,'corte'):banda((T.cerrado?'Corte ':'Corte proyectado ')+v(T.corte),suben,'corte'))+filas(fu)
+ +(es.length?banda('Por salir')+filas(es):'')+fuera};
 
 /* Tee times. "tee": {"sab":[{"h":"9:30","b":1,"p":[3]}],"dom":[]}. h = hora asignada, b = bahía, p = número de la pareja en la lista de datos. Los que tienen la misma hora van en la misma fila, cada pareja en su bahía. */
 const salidas=(T,i)=>T.D.tee?.[i?'dom':'sab']||[];
